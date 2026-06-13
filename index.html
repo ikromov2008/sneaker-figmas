@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>senakers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <nav class="nav">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg class="menu-icon" width="16" height="15" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 12v3H0v-3h16Zm0-6v3H0V6h16Zm0-6v3H0V0h16Z" fill="currentColor" />
+        </svg>
+        <svg class="close-icon" width="14" height="15" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="m11.596.782 2.122 2.122L9.12 7.5l4.597 4.596-2.122 2.122L7 9.62l-4.596 4.597-2.122-2.122L4.878 7.5.282 2.904 2.404.782 7 5.38 11.596.782Z"
+            fill="currentColor" />
+        </svg>
+      </button>
+      <span class="logo">sneakers</span>
+      <ul class="nav-links">
+        <li><a href="#">Collections</a></li>
+        <li><a href="#">Men</a></li>
+        <li><a href="#">Women</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <button class="cart-btn" id="cartBtn" aria-label="Cart">
+        <img src="./img/icon-cart.svg" alt="" class="cart-icon" aria-hidden="true" />
+        <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+      </button>
+      <img src="img/image-avatar.png" alt="avatar" class="avatar" />
+    </div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Cart Dropdown -->
+    <div class="cart-dropdown" id="cartDropdown" style="display:none">
+      <div class="cart-header"><span>Cart</span></div>
+      <div class="cart-body" id="cartBody">
+        <p class="cart-empty">Your cart is empty.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- Gallery -->
+    <div class="gallery">
+      <div class="main-img-wrap">
+        <img src="./img/image-product-1.jpg" alt="product" class="main-img" id="mainImg" />
+      </div>
+      <div class="thumbnails" id="thumbnails">
+        <div class="thumb active" data-index="0">
+          <img src="./img/image-product-1.jpg" alt="thumb 1" />
+        </div>
+        <div class="thumb" data-index="1">
+          <img src="./img/image-product-2.jpg" alt="thumb 2" />
+        </div>
+        <div class="thumb" data-index="2">
+          <img src="./img/image-product-3.jpg" alt="thumb 3" />
+        </div>
+        <div class="thumb" data-index="3">
+          <img src="./img/image-product-4.jpg" alt="thumb 4" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="product-info">
+      <p class="brand">Sneaker Company</p>
+      <h1 class="product-name">Fall Limited Edition Sneakers</h1>
+      <p class="description">
+        These low-profile sneakers are your perfect casual wear companion.
+        Featuring a durable rubber outer sole, they'll withstand everything the weather can offer.
+      </p>
+      <div class="price-row">
+        <span class="current-price">$125.00</span>
+        <span class="discount">50%</span>
+      </div>
+      <p class="original-price">$250.00</p>
+      <div class="actions">
+        <div class="qty-control">
+          <button class="qty-btn" id="btnMinus">
+            <svg width="12" height="4" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M11.357 3.332A.641.641 0 0 0 12 2.69V.643A.641.641 0 0 0 11.357 0H.643A.641.641 0 0 0 0 .643v2.046c0 .358.287.643.643.643h10.714z"
+                fill="hsl(26,100%,55%)" />
+            </svg>
+          </button>
+          <span class="qty-num" id="qtyNum">0</span>
+          <button class="qty-btn" id="btnPlus">
+            <svg width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M12 7.023V4.977a.641.641 0 0 0-.643-.643h-3.69V.643A.641.641 0 0 0 7.023 0H4.977a.641.641 0 0 0-.643.643v3.69H.643A.641.641 0 0 0 0 4.977v2.046c0 .358.287.643.643.643h3.69v3.691c0 .357.286.643.643.643h2.046a.641.641 0 0 0 .643-.643v-3.69h3.691A.641.641 0 0 0 12 7.022z"
+                fill="hsl(26,100%,55%)" />
+            </svg>
+          </button>
+        </div>
+        <button class="add-btn" id="addBtn">
+          <img src="./img/icon-cart-white.svg" alt="" class="cart-icon" aria-hidden="true" />
+          Add to cart
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox-overlay" id="lightboxOverlay">
+    <div class="lightbox">
+      <button class="lb-close" id="lbClose">&#x2715;</button>
+      <div class="lb-main">
+        <button class="lb-nav lb-prev" id="lbPrev">
+          <svg width="12" height="18" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 1 3 9l8 8" stroke="hsl(220,13%,13%)" stroke-width="3" fill="none" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+        <img class="lb-img" id="lbImg" src="" alt="lightbox" />
+        <button class="lb-nav lb-next" id="lbNext">
+          <svg width="13" height="18" xmlns="http://www.w3.org/2000/svg">
+            <path d="m2 1 8 8-8 8" stroke="hsl(220,13%,13%)" stroke-width="3" fill="none" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="lb-thumbs" id="lbThumbs">
+        <div class="lb-thumb active" data-index="0">
+          <img src="./img/image-product-1.jpg" alt="" />
+        </div>
+        <div class="lb-thumb" data-index="1">
+          <img src="./img/image-product-2.jpg" alt="" />
+        </div>
+        <div class="lb-thumb" data-index="2">
+          <img src="./img/image-product-3.jpg" alt="" />
+        </div>
+        <div class="lb-thumb" data-index="3">
+          <img src="./img/image-product-4.jpg" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+
+</html>
